@@ -121,6 +121,13 @@ positional arguments are ignored.
 | `PAPERLESS_MCP_ALLOWED_HOSTS` | `--http` only. Comma-separated hostnames accepted in the `Host` header (ports ignored). **Replaces** the default `localhost,127.0.0.1,[::1]` rather than extending it. `*` disables the check. |
 | `PAPERLESS_MCP_ALLOWED_ORIGINS` | `--http` only. Comma-separated origins accepted in the `Origin` header. Default: none — a request carrying *any* `Origin` is rejected, while requests without one (every non-browser MCP client) pass. `*` disables the check. |
 
+Tool arguments are limited to **10,000 object keys and array entries combined**,
+including nested collections, on every transport. Oversized collections are
+rejected before schema validation or a Paperless request; split large bulk calls
+into smaller batches. String contents (including base64 uploads) count as one
+value, so uploads retain the HTTP body ceiling above. For a read-only deployment,
+lower `PAPERLESS_MCP_MAX_BODY` to the request size it needs, such as `512kb`.
+
 **File-backed credentials.** `PAPERLESS_API_TOKEN_FILE` and
 `PAPERLESS_MCP_AUTH_TOKEN_FILE` are the Docker/Kubernetes secrets form and the
 recommended one: the file is read once at startup, surrounding whitespace

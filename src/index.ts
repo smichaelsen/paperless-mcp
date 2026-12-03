@@ -20,6 +20,7 @@ import {
 import { resolveToolAccess } from "./config/toolAccess";
 import { logEffectiveToolPolicy } from "./config/toolPolicyLog";
 import { createMcpHttpApp } from "./http/app";
+import { createPaperlessMcpServer } from "./mcp/server";
 import {
   BIND_ADDRESS_ENV,
   isLoopbackAddress,
@@ -119,7 +120,10 @@ async function main() {
   // transport it is connected to — so it is built per connection instead.
   const api = new PaperlessAPI(baseUrl, token);
   const createServer = (): McpServer => {
-    const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
+    const server = createPaperlessMcpServer({
+      name: SERVER_NAME,
+      version: SERVER_VERSION,
+    });
     registerAllTools(server, api, toolPolicy, browserUrl);
     return server;
   };

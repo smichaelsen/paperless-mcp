@@ -34,7 +34,7 @@ describe("serverInfo", () => {
     // Prettier's default print width — cannot fail the test spuriously.
     const source = readFileSync(join(ROOT, "src", "index.ts"), "utf8");
     expect(source).toMatch(
-      /new McpServer\(\s*\{[^}]*version:\s*SERVER_VERSION\b/
+      /createPaperlessMcpServer\(\s*\{[^}]*version:\s*SERVER_VERSION\b/
     );
   });
 });
